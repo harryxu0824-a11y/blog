@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Consensus Ceiling: Why Every Marketing Team's AI Sounds the Same — and What to Do About It</title>
+    <meta name="description" content="88% of marketers now use AI daily, yet 72% of consumers say brand messaging feels more generic than ever. The problem isn't the model — it's the context. Learn how to break through the consensus ceiling.">
+    <meta name="keywords" content="AI marketing, consensus ceiling, AI content strategy, marketing differentiation, AI context, digital marketing AI, content homogenization">
+    <meta name="author" content="Harry Xu">
+    <meta property="og:title" content="The Consensus Ceiling: Why Every Marketing Team's AI Sounds the Same">
+    <meta property="og:description" content="88% of marketers use AI daily. 72% of consumers say brand messaging feels more generic. The bottleneck isn't intelligence — it's context.">
+    <meta property="og:type" content="article">
+    <meta property="article:published_time" content="2026-03-16">
+    <meta property="article:section" content="AI & Marketing Strategy">
+    <link rel="canonical" href="https://themargin.blog/consensus-ceiling">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --color-ink: #1a1a1a;
+            --color-paper: #FAF8F5;
+            --color-accent: #C43B2A;
+            --color-accent-light: #F2E8E5;
+            --color-mid: #6B6560;
+            --color-border: #E0DBD5;
+            --font-display: 'Instrument Serif', Georgia, serif;
+            --font-body: 'DM Sans', -apple-system, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--color-paper);
+            color: var(--color-ink);
+            font-family: var(--font-body);
+            font-size: 17px;
+            line-height: 1.72;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .site-header {
+            border-bottom: 1px solid var(--color-border);
+            padding: 1.2rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            background: var(--color-paper);
+            z-index: 100;
+        }
+        .logo {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            color: var(--color-ink);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+        .logo span { color: var(--color-accent); }
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            list-style: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .nav-links a {
+            color: var(--color-mid);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--color-accent); }
+
+        .hero {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 5rem 2rem 3rem;
+            text-align: center;
+        }
+        .hero-category {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--color-accent);
+            margin-bottom: 1.5rem;
+        }
+        .hero h1 {
+            font-family: var(--font-display);
+            font-size: clamp(2.4rem, 5vw, 3.6rem);
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: var(--color-ink);
+            margin-bottom: 1.5rem;
+        }
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--color-mid);
+            max-width: 620px;
+            margin: 0 auto 2rem;
+            line-height: 1.65;
+        }
+        .hero-meta {
+            font-size: 0.82rem;
+            color: var(--color-mid);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.2rem;
+        }
+        .hero-meta .divider { color: var(--color-border); }
+
+        .hero-image {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        .hero-image-inner {
+            width: 100%;
+            height: 420px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-image-inner .hero-image-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hero-image-inner::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(26,26,26,0.6) 0%, rgba(45,37,32,0.4) 40%, rgba(196,59,42,0.5) 100%);
+        }
+        .hero-image-text {
+            font-family: var(--font-display);
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            color: rgba(255,255,255,0.95);
+            text-align: center;
+            padding: 2rem;
+            line-height: 1.3;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-image-text em {
+            color: #F2C4BC;
+            font-style: italic;
+        }
+
+        .article-body {
+            max-width: 740px;
+            margin: 0 auto;
+            padding: 3.5rem 2rem 2rem;
+        }
+        .article-body p {
+            margin-bottom: 1.5rem;
+            color: var(--color-ink);
+        }
+        .article-body h2 {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            line-height: 1.2;
+            margin: 3.5rem 0 1.2rem;
+            letter-spacing: -0.01em;
+        }
+        .article-body h3 {
+            font-family: var(--font-display);
+            font-size: 1.45rem;
+            line-height: 1.3;
+            margin: 2.5rem 0 0.8rem;
+        }
+        .article-body a {
+            color: var(--color-accent);
+            text-decoration: underline;
+            text-decoration-color: rgba(196, 59, 42, 0.3);
+            text-underline-offset: 3px;
+            transition: text-decoration-color 0.2s;
+        }
+        .article-body a:hover {
+            text-decoration-color: var(--color-accent);
+        }
+        .lead-paragraph {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: var(--color-ink);
+        }
+
+        .article-image {
+            margin: 3rem 0;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .article-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            vertical-align: middle;
+        }
+        .article-image.offset-right {
+            margin-left: -2rem;
+            margin-right: 2rem;
+        }
+        .article-image.full-width {
+            margin-left: -2rem;
+            margin-right: -2rem;
+            max-width: none;
+        }
+
+        .pull-quote {
+            margin: 3rem -2rem;
+            padding: 2.5rem 2.5rem 2.5rem 3rem;
+            border-left: 4px solid var(--color-accent);
+            background: var(--color-accent-light);
+            border-radius: 0 6px 6px 0;
+            position: relative;
+        }
+        .pull-quote p {
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            line-height: 1.5;
+            color: var(--color-ink);
+            margin: 0;
+            font-style: italic;
+        }
+
+        .comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 2.5rem 0;
+        }
+        .comparison-card {
+            background: #fff;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 1.8rem;
+        }
+        .comparison-card.highlight {
+            border-color: var(--color-accent);
+            background: linear-gradient(180deg, #fff 0%, var(--color-accent-light) 100%);
+        }
+        .comparison-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--color-mid);
+            margin-bottom: 0.8rem;
+        }
+        .comparison-card.highlight .comparison-label {
+            color: var(--color-accent);
+        }
+        .comparison-card p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .callout {
+            background: #fff;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 2rem 2rem 2rem 2.2rem;
+            margin: 2.5rem 0;
+            position: relative;
+        }
+        .callout::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 1rem;
+            bottom: 1rem;
+            width: 3px;
+            background: var(--color-accent);
+            border-radius: 2px;
+        }
+        .callout-title {
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--color-accent);
+            margin-bottom: 0.6rem;
+        }
+        .callout p {
+            margin: 0;
+            font-size: 0.95rem;
+        }
+
+        .insight-strip {
+            background: var(--color-ink);
+            color: #fff;
+            margin: 3.5rem -2rem;
+            padding: 3rem 3rem;
+            border-radius: 6px;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+        .insight-strip .number {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            color: var(--color-accent);
+            line-height: 1;
+        }
+        .insight-strip h3 {
+            font-family: var(--font-display);
+            font-size: 1.3rem;
+            margin: 0 0 0.5rem;
+            color: #fff;
+        }
+        .insight-strip p {
+            color: rgba(255,255,255,0.75);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .framework-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            margin: 2.5rem 0;
+        }
+        .framework-card {
+            background: #fff;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .framework-card .step-number {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            color: var(--color-accent);
+            margin-bottom: 0.5rem;
+        }
+        .framework-card h4 {
+            font-family: var(--font-display);
+            font-size: 1.15rem;
+            margin-bottom: 0.6rem;
+        }
+        .framework-card p {
+            font-size: 0.88rem;
+            line-height: 1.55;
+            color: var(--color-mid);
+            margin: 0;
+        }
+
+        .stat-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.2rem;
+            margin: 2.5rem 0;
+        }
+        .stat-card {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            background: #fff;
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+        }
+        .stat-card .stat-number {
+            font-family: var(--font-display);
+            font-size: 2.4rem;
+            color: var(--color-accent);
+            line-height: 1;
+            margin-bottom: 0.4rem;
+        }
+        .stat-card .stat-label {
+            font-size: 0.82rem;
+            color: var(--color-mid);
+            line-height: 1.4;
+        }
+
+        .cta-section {
+            text-align: center;
+            padding: 3.5rem 2rem;
+            margin: 2rem -2rem 0;
+            background: linear-gradient(180deg, transparent 0%, var(--color-accent-light) 100%);
+            border-radius: 8px;
+        }
+        .cta-section h3 {
+            font-family: var(--font-display);
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+        }
+        .cta-section p {
+            color: var(--color-mid);
+            margin-bottom: 1.8rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .cta-button {
+            display: inline-block;
+            background: var(--color-accent);
+            color: #fff;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            text-decoration: none;
+            padding: 1rem 2.4rem;
+            border-radius: 6px;
+            transition: background 0.2s, transform 0.15s;
+        }
+        .cta-button:hover {
+            background: #a83222;
+            transform: translateY(-1px);
+        }
+
+        .site-footer {
+            border-top: 1px solid var(--color-border);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            color: var(--color-mid);
+            font-size: 0.82rem;
+            margin-top: 4rem;
+        }
+        .footer-logo {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            color: var(--color-ink);
+            margin-bottom: 0.5rem;
+        }
+        .footer-logo span { color: var(--color-accent); }
+
+        @media (max-width: 768px) {
+            .comparison-grid,
+            .framework-grid,
+            .stat-row {
+                grid-template-columns: 1fr;
+            }
+            .insight-strip {
+                grid-template-columns: 1fr;
+                margin: 2.5rem -1rem;
+                padding: 2rem;
+            }
+            .insight-strip .number { font-size: 2.5rem; }
+            .pull-quote {
+                margin: 2rem -1rem;
+                padding: 1.8rem;
+            }
+            .hero { padding: 3.5rem 1.5rem 2rem; }
+            .hero-image-inner { height: 280px; }
+            .nav-links { display: none; }
+            .article-image.offset-right,
+            .article-image.full-width {
+                margin-left: 0;
+                margin-right: 0;
+            }
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--color-accent);
+            z-index: 200;
+            transition: width 0.1s;
+            width: 0%;
+        }
+    </style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<header class="site-header">
+    <a href="/consensus-ceiling" class="logo">The<span>Margin</span></a>
+    <nav>
+        <ul class="nav-links">
+            <li><a href="#">Strategy</a></li>
+            <li><a href="#">AI & Marketing</a></li>
+            <li><a href="#">Case Studies</a></li>
+            <li><a href="#">About</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero">
+    <div class="hero-category">AI & Marketing Strategy</div>
+    <h1>The Consensus Ceiling: Why Every Marketing Team's AI Sounds the Same</h1>
+    <p class="hero-subtitle">AI was supposed to be a competitive advantage. Instead, it's making everyone converge. The bottleneck isn't model intelligence — it's what you feed it.</p>
+    <div class="hero-meta">
+        <span>By Harry Xu</span>
+        <span class="divider">|</span>
+        <span>March 16, 2026</span>
+        <span class="divider">|</span>
+        <span>8 min read</span>
+    </div>
+</section>
+
+<div class="hero-image">
+    <div class="hero-image-inner" role="img" aria-label="Data analytics dashboard showing performance graphs and metrics, representing AI and marketing data convergence — smarter consensus is still consensus">
+        <img src="/images/ai-marketing-consensus-ceiling-hero.webp" alt="Data analytics dashboard showing performance graphs and metrics on a laptop screen, representing AI and marketing data convergence" class="hero-image-bg">
+        <div class="hero-image-text">
+            Smarter consensus<br>is still <em>consensus.</em>
+        </div>
+    </div>
+</div>
+
+<article class="article-body">
+
+    <p class="lead-paragraph">Ask five different marketing teams to use AI to write a product launch email for a skincare brand. You will get five emails that open the same way, hit the same emotional beats, and close with the same call to action. The vocabulary might shift. The structure will not. This is not a coincidence. It is a feature of how the technology works — and it has serious implications for anyone who thinks AI is their competitive moat.</p>
+
+    <p>The adoption numbers are staggering. According to <a href="https://www.seo.com/ai/marketing-statistics/" target="_blank" rel="noopener">SurveyMonkey's 2025 marketing survey</a>, 88% of marketers now use AI tools in their daily workflow, with 93% reporting that AI accelerates content creation. <a href="https://menlovc.com/perspective/2025-the-state-of-generative-ai-in-the-enterprise/" target="_blank" rel="noopener">Menlo Ventures reports</a> that enterprise AI spending hit $37 billion in 2025 — a 3.2x jump from the year before — with marketing platforms alone capturing $660 million of that total. The tool has been democratized at breathtaking speed. And that's precisely the problem.</p>
+
+    <div class="stat-row">
+        <div class="stat-card">
+            <div class="stat-number">88%</div>
+            <div class="stat-label">of marketers use AI tools daily</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">72%</div>
+            <div class="stat-label">of consumers say brand messaging feels more generic</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">$37B</div>
+            <div class="stat-label">enterprise AI spend in 2025</div>
+        </div>
+    </div>
+
+    <p>When every team uses the same handful of models, trained on the same internet-scale data, optimized by the same safety mechanisms to produce the safest possible output — differentiation doesn't shrink. It evaporates. Research <a href="https://www.wrightymedia.com/blogs/driving-brand-differentiation-in-the-ai-age" target="_blank" rel="noopener">on AI-driven brand homogenization</a> found that 72% of consumers now say brand messages feel more generic than they did five years ago. The brands that will win the next five years won't be the ones with the best AI tools. They'll be the ones who understand why AI defaults to mediocrity, and who build systems to push past it.</p>
+
+    <h2>What the Consensus Ceiling Actually Is</h2>
+
+    <p>The term comes from AI researcher <a href="https://github.com/grapeot/context-infrastructure" target="_blank" rel="noopener">Grapeot's work on context infrastructure</a>, and it names something most marketers have felt but haven't had language for. Here's the mechanism.</p>
+
+    <p>Large language models are trained through next-token prediction: at each step, the model outputs the most statistically probable next word. Most probable means most people would agree with it. Layer on top of that RLHF — the safety fine-tuning that penalizes controversial or strongly opinionated outputs and rewards balanced, comprehensive, non-committal answers. Two forces stacked together, and the model's default output is regression to the mean. Intelligent, articulate regression to the mean — but regression to the mean all the same.</p>
+
+    <figure class="article-image full-width">
+        <img src="/images/ai-marketing-data-convergence-team.webp" alt="Two colleagues discussing data visualization and analytics on a laptop screen, representing collaborative context and strategic decision-making in marketing">
+    </figure>
+
+    <div class="pull-quote">
+        <p>Depth is, by definition, non-consensus — and non-consensus is exactly what large language models are trained to avoid.</p>
+    </div>
+
+    <p>For marketers, this has a very specific consequence. The AI doesn't give you bad ideas. It gives you average ideas with perfect grammar. It will never suggest a campaign that's genuinely risky, a positioning angle that might alienate part of your audience to deeply resonate with the rest, or a creative direction that hasn't already been validated by thousands of similar examples in its training data. It gives you the platonic ideal of what a marketing email should look like — according to every marketing email ever written.</p>
+
+    <p>Researchers have started documenting this convergence at scale. A <a href="https://www.hupside.com/resources/the-homogenization-of-ai-why-we-must-lead-with-human-originality" target="_blank" rel="noopener">study cited in Nature</a> by Oxford and Cambridge researchers found that AI-generated content tends to converge regardless of the prompt or platform. A separate <a href="https://marketoonist.com/2024/11/ai-generated-homogeneity.html" target="_blank" rel="noopener">University of Exeter study</a> found that while AI tools can boost individual creativity, they come with a measurable loss of collective novelty. In other words: each output looks fine on its own, but zoom out and everything looks the same.</p>
+
+    <p>This is what makes the consensus ceiling so insidious. The output looks professional. It passes the squint test. It's never wrong enough to get flagged. But it's never distinctive enough to build a brand, either.</p>
+
+    <h2>An Experiment That Proves the Point</h2>
+
+    <p>Grapeot ran a controlled experiment that crystallizes this. Two AI agents were given the same research task: analyze how OpenAI and Cursor have converged on a specific software architecture pattern. Same model class, same tools, same prompt. The only difference was context. One agent had a year's worth of accumulated judgment frameworks behind it — the operator's decision-making patterns, analytical preferences, and domain-specific mental models. The other had nothing.</p>
+
+    <div class="comparison-grid">
+        <div class="comparison-card">
+            <div class="comparison-label">Agent Without Context</div>
+            <p>Produced a correct, safe checklist of recommendations. Nothing wrong. Nothing to learn from. The kind of output anyone would get asking the same question — a courier delivering information.</p>
+        </div>
+        <div class="comparison-card highlight">
+            <div class="comparison-label">Agent With Context</div>
+            <p>Synthesized a pointed judgment across two independent sources, identified a non-obvious tradeoff, and named the underlying principle. An analyst producing insight, not just relaying facts.</p>
+        </div>
+    </div>
+
+    <figure class="article-image offset-right">
+        <img src="/images/ai-marketing-context-strategy.webp" alt="Computer screen displaying data analytics and marketing metrics, illustrating the context layer that differentiates AI output">
+    </figure>
+
+    <p>Same intelligence. Same tools. Different context density. Fundamentally different output. One is what every marketing team already gets from AI. The other is what they actually need.</p>
+
+    <h2>The Real Bottleneck Isn't Intelligence</h2>
+
+    <p>When marketers encounter the flatness of AI output, the instinct is to upgrade the model. Use GPT-5 instead of GPT-4. Switch to Claude. Write more elaborate prompts. Try multi-agent workflows. All of these optimize the same single dimension: raw model capability.</p>
+
+    <p>But the experiment shows that once model intelligence crosses a baseline threshold, upgrading the model produces diminishing returns. The meaningful variable is context — the strategic knowledge, brand intuition, and decision-making frameworks that shape how the model thinks, not how smart it is.</p>
+
+    <div class="insight-strip">
+        <div class="number">→</div>
+        <div>
+            <h3>The CPU-to-Memory Shift</h3>
+            <p>Grapeot draws a useful analogy from computing: once CPUs became fast enough, upgrading the processor stopped being the bottleneck — the meaningful performance gains came from memory architecture. AI for marketing is at the same inflection point. Model intelligence is the CPU. Your strategic context is the memory. And the memory is now the constraint.</p>
+        </div>
+    </div>
+
+    <p>This reframe matters because it changes where you invest. Every new model release makes intelligence cheaper and more universally available. <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank" rel="noopener">McKinsey's 2025 State of AI survey</a> found that AI high performers are three times more likely than their peers to have defined processes for human validation of model outputs — suggesting the advantage lies in how organizations wrap context and judgment around AI, not in the models themselves. Your strategic context — your understanding of your customer, your brand's actual voice (not the style guide version), your accumulated knowledge of what works in your specific market — is non-depreciable. Model upgrades don't erode it. Better models make your existing context more valuable, because they can do more with it.</p>
+
+    <h2>Building a Cognitive Layer for Your Marketing AI</h2>
+
+    <p>So what does it actually look like to build context density around your marketing AI practice? Not the developer version — the working marketer version. After studying Grapeot's <a href="https://github.com/grapeot/context-infrastructure" target="_blank" rel="noopener">open-source context infrastructure</a> and experimenting with similar approaches in marketing contexts, I've found the shift comes down to three moves.</p>
+
+    <h3>Move One: Capture Judgment, Not Just Data</h3>
+
+    <p>Most marketing teams already feed AI their brand guidelines, tone-of-voice documents, and product specs. This is the equivalent of giving someone a fact sheet and expecting them to think like you. Facts tell an AI who you are. Judgment principles tell an AI how you think.</p>
+
+    <p>The difference looks like this. A fact: our brand voice is warm, approachable, and knowledgeable. A judgment principle: when choosing between being clever and being clear, we always choose clear — except in subject lines, where a little ambiguity drives opens. The first is a guardrail. The second is strategic context that actually changes the output.</p>
+
+    <div class="callout">
+        <div class="callout-title">In Practice</div>
+        <p>Start capturing the reasoning behind your editorial decisions. When you reject an AI draft, don't just rewrite it — articulate why. When a campaign outperforms, document what you think made it work, not just the metrics. Over time, you're building a library of judgment that an AI can reference — the marketing equivalent of what Grapeot calls an axiom system.</p>
+    </div>
+
+    <h3>Move Two: Build Reusable Context Documents</h3>
+
+    <p>A system prompt can't hold your full strategic context. It's too compressed. The marketers getting the best results are building modular context documents — detailed briefs on their customer segments, competitive positioning analyses, archives of past campaigns with performance notes and editorial commentary — and loading the relevant subset for each task.</p>
+
+    <p>Think of it as mise en place for AI work. Before you ask the model to write a campaign brief, you load the customer research document, the brand judgment library, and the last three campaigns in this category with your notes on what worked. The model isn't guessing at your strategic context. It's working from it. As <a href="https://www.marketingprofs.com/articles/2026/54401/elastic-marketing-ai-sameness" target="_blank" rel="noopener">MarketingProfs recently argued</a>, the winning approach separates what must stay human — narrative, taste, brand memory — from what AI can automate, and lets both scale without collapsing into sameness.</p>
+
+    <h3>Move Three: Close the Feedback Loop</h3>
+
+    <p>Context without feedback is a one-time advantage. The teams that sustain differentiation are the ones that systematically feed outcomes back into their context layer. A campaign launched, performed in a specific way, taught you something about your audience — and that learning gets captured, distilled, and made available for the next task.</p>
+
+    <div class="framework-grid">
+        <div class="framework-card">
+            <div class="step-number">01</div>
+            <h4>Capture</h4>
+            <p>Record decisions, reasoning, and editorial judgments — not just metrics and outputs.</p>
+        </div>
+        <div class="framework-card">
+            <div class="step-number">02</div>
+            <h4>Distill</h4>
+            <p>Periodically extract stable patterns. What keeps showing up across different campaigns and contexts?</p>
+        </div>
+        <div class="framework-card">
+            <div class="step-number">03</div>
+            <h4>Load</h4>
+            <p>Match context to task. Research tasks get market intelligence. Creative tasks get brand judgment.</p>
+        </div>
+    </div>
+
+    <p>This is a loop, not a checklist. Each cycle makes your AI more attuned to your specific strategic position — the opposite of what happens when you just upgrade models and hope for the best.</p>
+
+    <h2>The Strategic Implication</h2>
+
+    <p>Here's what this means at the level of marketing strategy. AI is now table stakes. <a href="https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-economic-potential-of-generative-ai-the-next-productivity-frontier" target="_blank" rel="noopener">McKinsey estimates</a> that generative AI could add up to $4.4 trillion annually in productivity value across industries, with marketing and sales among the most impacted functions. Meanwhile, generative AI's deployment across marketing activities has surged over 116% year-over-year, according to <a href="https://www.allaboutai.com/resources/ai-statistics/marketing/" target="_blank" rel="noopener">Duke University's CMO Survey</a>. Everyone will have access to the same models, the same tools, the same capabilities. In a world where the AI layer is commoditized, competitive advantage migrates to the context layer.</p>
+
+    <p>The brands producing marketing that actually resonates — that sounds like it came from a specific mind with a specific point of view, not from a statistical average — will be the ones that invested in building a cognitive layer around their AI practice. Not better prompts. Not bigger budgets for API calls. A systematic, compounding investment in making their AI think like them.</p>
+
+    <p>The consensus ceiling is real. But it's not a wall. It's a filter. It separates the teams that use AI as a content factory from the teams that use it as a strategic partner. The technology is the same on both sides. The context isn't.</p>
+
+    <div class="cta-section">
+        <h3>Go Deeper</h3>
+        <p>The Margin explores the strategic edge where AI meets marketing craft. If this kind of thinking is useful to you, subscribe for weekly analysis.</p>
+        <a href="#" class="cta-button">Subscribe to The Margin</a>
+    </div>
+
+</article>
+
+<footer class="site-footer">
+    <div class="footer-logo">The<span>Margin</span></div>
+    <p>Strategy at the edge of marketing & technology.</p>
+    <p style="margin-top: 0.8rem;">&copy; 2026 The Margin. All rights reserved.</p>
+</footer>
+
+<script>
+    window.addEventListener('scroll', () => {
+        const scrollTop = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = (scrollTop / docHeight) * 100;
+        document.getElementById('progressBar').style.width = progress + '%';
+    });
+</script>
+
+</body>
+</html>
