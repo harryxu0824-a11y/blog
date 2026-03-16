@@ -6,7 +6,7 @@
     <title>The Consensus Ceiling: Why Every Marketing Team's AI Sounds the Same — and What to Do About It</title>
     <meta name="description" content="88% of marketers now use AI daily, yet 72% of consumers say brand messaging feels more generic than ever. The problem isn't the model — it's the context. Learn how to break through the consensus ceiling.">
     <meta name="keywords" content="AI marketing, consensus ceiling, AI content strategy, marketing differentiation, AI context, digital marketing AI, content homogenization">
-    <meta name="author" content="Harry Xu">
+    <meta name="author" content="Chiheng Xu">
     <meta property="og:title" content="The Consensus Ceiling: Why Every Marketing Team's AI Sounds the Same">
     <meta property="og:description" content="88% of marketers use AI daily. 72% of consumers say brand messaging feels more generic. The bottleneck isn't intelligence — it's context.">
     <meta property="og:type" content="article">
@@ -64,21 +64,6 @@
             letter-spacing: -0.02em;
         }
         .logo span { color: var(--color-accent); }
-        .nav-links {
-            display: flex;
-            gap: 1.8rem;
-            list-style: none;
-            font-size: 0.85rem;
-            font-weight: 500;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-        }
-        .nav-links a {
-            color: var(--color-mid);
-            text-decoration: none;
-            transition: color 0.2s;
-        }
-        .nav-links a:hover { color: var(--color-accent); }
 
         .hero {
             max-width: 900px;
@@ -412,7 +397,7 @@
         .cta-button {
             display: inline-block;
             background: var(--color-accent);
-            color: #fff;
+            color: #fff !important;
             font-family: var(--font-body);
             font-weight: 600;
             font-size: 0.9rem;
@@ -421,11 +406,81 @@
             text-decoration: none;
             padding: 1rem 2.4rem;
             border-radius: 6px;
+            border: none;
+            cursor: pointer;
             transition: background 0.2s, transform 0.15s;
         }
         .cta-button:hover {
             background: #a83222;
             transform: translateY(-1px);
+            color: #fff !important;
+        }
+        .newsletter-form-wrap {
+            display: none;
+            margin-top: 1rem;
+        }
+        .newsletter-form-wrap.visible {
+            display: block;
+        }
+        .newsletter-form-wrap.hidden {
+            display: none;
+        }
+        .cta-button-wrap.hidden {
+            display: none;
+        }
+        .newsletter-form {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            justify-content: center;
+            align-items: center;
+        }
+        .newsletter-form input[type="email"] {
+            padding: 1rem 1.2rem;
+            border: 1px solid #E0DBD5;
+            border-radius: 6px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            min-width: 260px;
+            transition: border-color 0.2s;
+        }
+        .newsletter-form input[type="email"]:focus {
+            outline: none;
+            border-color: var(--color-accent);
+        }
+        .newsletter-form input[type="email"]::placeholder {
+            color: var(--color-mid);
+        }
+        .newsletter-form .submit-btn {
+            display: inline-block;
+            background: var(--color-accent);
+            color: #fff !important;
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            padding: 1rem 2.4rem;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.15s;
+        }
+        .newsletter-form .submit-btn:hover {
+            background: #a83222;
+            transform: translateY(-1px);
+            color: #fff !important;
+        }
+        .newsletter-thanks {
+            display: none;
+            font-family: var(--font-display);
+            font-size: 1.35rem;
+            font-style: italic;
+            color: var(--color-ink);
+            margin-top: 1rem;
+        }
+        .newsletter-thanks.visible {
+            display: block;
         }
 
         .site-footer {
@@ -462,11 +517,16 @@
             }
             .hero { padding: 3.5rem 1.5rem 2rem; }
             .hero-image-inner { height: 280px; }
-            .nav-links { display: none; }
             .article-image.offset-right,
             .article-image.full-width {
                 margin-left: 0;
                 margin-right: 0;
+            }
+            .newsletter-form {
+                flex-direction: column;
+            }
+            .newsletter-form input[type="email"] {
+                min-width: 100%;
             }
         }
 
@@ -488,14 +548,6 @@
 
 <header class="site-header">
     <a href="/consensus-ceiling" class="logo">The<span>Margin</span></a>
-    <nav>
-        <ul class="nav-links">
-            <li><a href="#">Strategy</a></li>
-            <li><a href="#">AI & Marketing</a></li>
-            <li><a href="#">Case Studies</a></li>
-            <li><a href="#">About</a></li>
-        </ul>
-    </nav>
 </header>
 
 <section class="hero">
@@ -503,7 +555,7 @@
     <h1>The Consensus Ceiling: Why Every Marketing Team's AI Sounds the Same</h1>
     <p class="hero-subtitle">AI was supposed to be a competitive advantage. Instead, it's making everyone converge. The bottleneck isn't model intelligence — it's what you feed it.</p>
     <div class="hero-meta">
-        <span>By Harry Xu</span>
+        <span>By Chiheng Xu</span>
         <span class="divider">|</span>
         <span>March 16, 2026</span>
         <span class="divider">|</span>
@@ -656,7 +708,16 @@
     <div class="cta-section">
         <h3>Go Deeper</h3>
         <p>The Margin explores the strategic edge where AI meets marketing craft. If this kind of thinking is useful to you, subscribe for weekly analysis.</p>
-        <a href="#" class="cta-button">Subscribe to The Margin</a>
+        <div class="cta-button-wrap">
+            <button type="button" class="cta-button" id="newsletterTrigger">Subscribe to The Margin</button>
+        </div>
+        <div class="newsletter-form-wrap" id="newsletterFormWrap">
+            <div class="newsletter-form">
+                <input type="email" id="newsletterEmail" placeholder="Enter your email" required>
+                <button type="button" class="submit-btn" id="newsletterSubmit">Subscribe</button>
+            </div>
+        </div>
+        <p class="newsletter-thanks" id="newsletterThanks">You're in. Watch your inbox.</p>
     </div>
 
 </article>
@@ -673,6 +734,25 @@
         const docHeight = document.documentElement.scrollHeight - window.innerHeight;
         const progress = (scrollTop / docHeight) * 100;
         document.getElementById('progressBar').style.width = progress + '%';
+    });
+
+    document.getElementById('newsletterTrigger').addEventListener('click', () => {
+        document.querySelector('.cta-button-wrap').classList.add('hidden');
+        document.getElementById('newsletterFormWrap').classList.add('visible');
+    });
+
+    document.getElementById('newsletterSubmit').addEventListener('click', () => {
+        const email = document.getElementById('newsletterEmail').value.trim();
+        if (!email) return;
+        document.getElementById('newsletterFormWrap').classList.remove('visible');
+        document.getElementById('newsletterFormWrap').classList.add('hidden');
+        document.getElementById('newsletterThanks').classList.add('visible');
+    });
+
+    document.getElementById('newsletterEmail').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+            document.getElementById('newsletterSubmit').click();
+        }
     });
 </script>
 
