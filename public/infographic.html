@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The AI Marketing Paradox — Data Infographic by The Margin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ink: #1a1a1a;
+            --paper: #FAF8F5;
+            --red: #C43B2A;
+            --red-light: #F2E8E5;
+            --mid: #6B6560;
+            --border: #E0DBD5;
+            --display: 'Instrument Serif', Georgia, serif;
+            --body: 'DM Sans', sans-serif;
+            --mono: 'JetBrains Mono', monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--body);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .infographic {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        /* ── HEADER ── */
+        .ig-header {
+            text-align: center;
+            padding-bottom: 2.5rem;
+            border-bottom: 2px solid var(--ink);
+            margin-bottom: 3rem;
+        }
+        .ig-brand {
+            font-family: var(--display);
+            font-size: 1rem;
+            color: var(--mid);
+            margin-bottom: 1rem;
+            letter-spacing: 0.02em;
+        }
+        .ig-brand span { color: var(--red); }
+        .ig-title {
+            font-family: var(--display);
+            font-size: clamp(2rem, 4.5vw, 3rem);
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.8rem;
+        }
+        .ig-title em { color: var(--red); font-style: italic; }
+        .ig-subtitle {
+            font-size: 1rem;
+            color: var(--mid);
+            max-width: 550px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        /* ── SECTION LABEL ── */
+        .section-label {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--red);
+            margin-bottom: 1rem;
+        }
+
+        /* ── BIG STAT ── */
+        .big-stat-section {
+            margin-bottom: 3.5rem;
+        }
+        .big-stat-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        .big-stat {
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+        .big-stat-number {
+            font-family: var(--display);
+            font-size: 4.5rem;
+            line-height: 1;
+            letter-spacing: -0.03em;
+        }
+        .big-stat-number.up { color: var(--red); }
+        .big-stat-number.down { color: var(--ink); }
+        .big-stat-unit {
+            font-family: var(--display);
+            font-size: 1.5rem;
+        }
+        .big-stat-label {
+            font-size: 0.9rem;
+            color: var(--mid);
+            margin-top: 0.5rem;
+            line-height: 1.4;
+        }
+        .big-stat-source {
+            font-size: 0.7rem;
+            color: var(--border);
+            margin-top: 0.3rem;
+        }
+        .stat-divider {
+            width: 1px;
+            background: var(--border);
+            margin: 0 auto;
+        }
+        .big-stat-insight {
+            text-align: center;
+            font-family: var(--display);
+            font-size: 1.15rem;
+            font-style: italic;
+            color: var(--mid);
+            padding: 1.5rem 2rem;
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+        }
+
+        /* ── TIMELINE ── */
+        .timeline-section {
+            margin-bottom: 3.5rem;
+        }
+        .timeline {
+            position: relative;
+            padding: 1rem 0;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+            transform: translateX(-50%);
+        }
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 1.5rem;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        .timeline-year {
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--ink);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 2px solid var(--ink);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--paper);
+            position: relative;
+            z-index: 1;
+        }
+        .timeline-year.current {
+            background: var(--red);
+            border-color: var(--red);
+            color: #fff;
+        }
+        .timeline-left {
+            text-align: right;
+        }
+        .timeline-right {
+            text-align: left;
+        }
+        .timeline-stat {
+            font-family: var(--display);
+            font-size: 1.8rem;
+            line-height: 1;
+        }
+        .timeline-stat.red { color: var(--red); }
+        .timeline-desc {
+            font-size: 0.8rem;
+            color: var(--mid);
+            margin-top: 0.2rem;
+        }
+
+        /* ── BAR CHART ── */
+        .bar-section {
+            margin-bottom: 3.5rem;
+        }
+        .bar-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .bar-row {
+            display: grid;
+            grid-template-columns: 140px 1fr auto;
+            gap: 1rem;
+            align-items: center;
+        }
+        .bar-label {
+            font-size: 0.85rem;
+            color: var(--ink);
+            text-align: right;
+        }
+        .bar-track {
+            height: 32px;
+            background: var(--red-light);
+            border-radius: 4px;
+            position: relative;
+            overflow: hidden;
+        }
+        .bar-fill {
+            height: 100%;
+            background: var(--red);
+            border-radius: 4px;
+            transition: width 1s ease;
+        }
+        .bar-value {
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--ink);
+            min-width: 45px;
+        }
+
+        /* ── DIVERGENCE CHART ── */
+        .divergence-section {
+            margin-bottom: 3.5rem;
+        }
+        .divergence-chart {
+            background: var(--ink);
+            border-radius: 8px;
+            padding: 2.5rem;
+            color: #fff;
+            margin-top: 1rem;
+        }
+        .divergence-title {
+            font-family: var(--display);
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            color: #fff;
+        }
+        .divergence-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .divergence-row {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 1rem;
+            align-items: center;
+        }
+        .div-left {
+            text-align: right;
+        }
+        .div-right {
+            text-align: left;
+        }
+        .div-metric {
+            font-family: var(--display);
+            font-size: 1.6rem;
+            line-height: 1;
+        }
+        .div-metric.green { color: #6BCB77; }
+        .div-metric.amber { color: #FFD93D; }
+        .div-desc {
+            font-size: 0.78rem;
+            color: rgba(255,255,255,0.5);
+            margin-top: 0.15rem;
+        }
+        .div-vs {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            color: rgba(255,255,255,0.3);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* ── KEY TAKEAWAY ── */
+        .takeaway {
+            background: var(--red);
+            color: #fff;
+            border-radius: 8px;
+            padding: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .takeaway h3 {
+            font-family: var(--display);
+            font-size: 1.6rem;
+            margin-bottom: 0.8rem;
+            line-height: 1.25;
+        }
+        .takeaway p {
+            font-size: 0.95rem;
+            opacity: 0.85;
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ── SOURCES ── */
+        .sources {
+            border-top: 1px solid var(--border);
+            padding-top: 1.5rem;
+        }
+        .sources h4 {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--mid);
+            margin-bottom: 0.8rem;
+        }
+        .sources p {
+            font-size: 0.72rem;
+            color: var(--border);
+            line-height: 1.8;
+        }
+        .sources a {
+            color: var(--mid);
+            text-decoration: none;
+        }
+        .sources a:hover { text-decoration: underline; }
+
+        @media (max-width: 600px) {
+            .big-stat-row { grid-template-columns: 1fr; }
+            .big-stat-number { font-size: 3.5rem; }
+            .timeline-item { grid-template-columns: auto 1fr; gap: 1rem; }
+            .timeline::before { left: 25px; }
+            .timeline-left { display: none; }
+            .timeline-right { text-align: left; }
+            .bar-row { grid-template-columns: 100px 1fr auto; }
+            .divergence-row { grid-template-columns: 1fr; gap: 0.3rem; text-align: left; }
+            .div-left { text-align: left; }
+            .div-vs { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="infographic">
+
+    <!-- HEADER -->
+    <div class="ig-header">
+        <div class="ig-brand">The<span>Margin</span> · Data Brief</div>
+        <h1 class="ig-title">The AI Marketing <em>Paradox</em></h1>
+        <p class="ig-subtitle">Adoption is surging. Differentiation is collapsing. Here's the data behind the growing gap between AI usage and brand distinctiveness.</p>
+    </div>
+
+    <!-- SECTION 1: THE GAP -->
+    <div class="big-stat-section">
+        <div class="section-label">01 — The Gap</div>
+        <div class="big-stat-row">
+            <div class="big-stat">
+                <div class="big-stat-number up">88<span class="big-stat-unit">%</span></div>
+                <div class="big-stat-label">of marketers use AI tools daily</div>
+                <div class="big-stat-source">SurveyMonkey, 2025</div>
+            </div>
+            <div class="big-stat">
+                <div class="big-stat-number down">72<span class="big-stat-unit">%</span></div>
+                <div class="big-stat-label">of consumers say brand messaging feels more generic than 5 years ago</div>
+                <div class="big-stat-source">Wrighty Media Research</div>
+            </div>
+        </div>
+        <div class="big-stat-insight">More AI, less differentiation. The tools are the same — so the outputs converge.</div>
+    </div>
+
+    <!-- SECTION 2: ADOPTION TIMELINE -->
+    <div class="timeline-section">
+        <div class="section-label">02 — The Acceleration</div>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-left">
+                    <div class="timeline-stat">29%</div>
+                    <div class="timeline-desc">AI adoption in marketing</div>
+                </div>
+                <div class="timeline-year">2021</div>
+                <div class="timeline-right">
+                    <div class="timeline-stat red">$12B</div>
+                    <div class="timeline-desc">AI marketing market size</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-left">
+                    <div class="timeline-stat">50%</div>
+                    <div class="timeline-desc">AI adoption in marketing</div>
+                </div>
+                <div class="timeline-year">2023</div>
+                <div class="timeline-right">
+                    <div class="timeline-stat red">$21.8B</div>
+                    <div class="timeline-desc">Private gen AI investment</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-left">
+                    <div class="timeline-stat">76%</div>
+                    <div class="timeline-desc">AI adoption in marketing</div>
+                </div>
+                <div class="timeline-year">2025</div>
+                <div class="timeline-right">
+                    <div class="timeline-stat red">$47.3B</div>
+                    <div class="timeline-desc">AI marketing market size</div>
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-left">
+                    <div class="timeline-stat">~85%</div>
+                    <div class="timeline-desc">Projected adoption</div>
+                </div>
+                <div class="timeline-year current">2026</div>
+                <div class="timeline-right">
+                    <div class="timeline-stat red">$64.6B</div>
+                    <div class="timeline-desc">Projected market size</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 3: WHAT MARKETERS USE AI FOR -->
+    <div class="bar-section">
+        <div class="section-label">03 — What AI Is Used For</div>
+        <div class="bar-chart">
+            <div class="bar-row">
+                <div class="bar-label">Content creation</div>
+                <div class="bar-track"><div class="bar-fill" style="width: 93%"></div></div>
+                <div class="bar-value">93%</div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-label">Personalization</div>
+                <div class="bar-track"><div class="bar-fill" style="width: 71%"></div></div>
+                <div class="bar-value">71%</div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-label">Campaign analytics</div>
+                <div class="bar-track"><div class="bar-fill" style="width: 68%"></div></div>
+                <div class="bar-value">68%</div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-label">Ad targeting</div>
+                <div class="bar-track"><div class="bar-fill" style="width: 56%"></div></div>
+                <div class="bar-value">56%</div>
+            </div>
+            <div class="bar-row">
+                <div class="bar-label">Customer service</div>
+                <div class="bar-track"><div class="bar-fill" style="width: 52%"></div></div>
+                <div class="bar-value">52%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 4: THE DIVERGENCE -->
+    <div class="divergence-section">
+        <div class="section-label">04 — The Divergence</div>
+        <div class="divergence-chart">
+            <div class="divergence-title">AI campaigns outperform — but sameness erodes the advantage</div>
+            <div class="divergence-rows">
+                <div class="divergence-row">
+                    <div class="div-left">
+                        <div class="div-metric green">+22%</div>
+                        <div class="div-desc">Higher ROI from AI-driven campaigns</div>
+                    </div>
+                    <div class="div-vs">vs</div>
+                    <div class="div-right">
+                        <div class="div-metric amber">71%</div>
+                        <div class="div-desc">AI-generated or AI-edited images on social media</div>
+                    </div>
+                </div>
+                <div class="divergence-row">
+                    <div class="div-left">
+                        <div class="div-metric green">+32%</div>
+                        <div class="div-desc">More conversions with AI campaigns</div>
+                    </div>
+                    <div class="div-vs">vs</div>
+                    <div class="div-right">
+                        <div class="div-metric amber">17%</div>
+                        <div class="div-desc">Of marketers have received detailed AI training</div>
+                    </div>
+                </div>
+                <div class="divergence-row">
+                    <div class="div-left">
+                        <div class="div-metric green">-29%</div>
+                        <div class="div-desc">Lower acquisition costs</div>
+                    </div>
+                    <div class="div-vs">vs</div>
+                    <div class="div-right">
+                        <div class="div-metric amber">1%</div>
+                        <div class="div-desc">Of businesses fully recover their gen AI investment</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAKEAWAY -->
+    <div class="takeaway">
+        <h3>AI makes marketing faster.<br>Context makes it yours.</h3>
+        <p>The technology is commoditized. The differentiation layer isn't the model — it's the strategic context you build around it.</p>
+    </div>
+
+    <!-- SOURCES -->
+    <div class="sources">
+        <h4>Sources</h4>
+        <p>
+            <a href="https://www.seo.com/ai/marketing-statistics/">SurveyMonkey 2025 Marketing Survey</a> · 
+            <a href="https://www.wrightymedia.com/blogs/driving-brand-differentiation-in-the-ai-age">Wrighty Media Brand Differentiation Research</a> · 
+            <a href="https://www.allaboutai.com/resources/ai-statistics/marketing/">Duke University CMO Survey / AllAboutAI</a> · 
+            <a href="https://menlovc.com/perspective/2025-the-state-of-generative-ai-in-the-enterprise/">Menlo Ventures State of Gen AI 2025</a> · 
+            <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai">McKinsey State of AI 2025</a> · 
+            <a href="https://www.loopexdigital.com/blog/ai-marketing-statistics">LoopEx Digital AI Marketing Statistics 2026</a> · 
+            <a href="https://www.adobe.com/uk/acrobat/resources/ai-marketing-trends.html">Forbes / Adobe AI Content Statistics</a>
+        </p>
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/consensus-ceiling", "destination": "/consensus-ceiling/index.html" },
+    { "source": "/ai-marketing-paradox", "destination": "/ai-marketing-paradox.html" }
+  ]
+}
